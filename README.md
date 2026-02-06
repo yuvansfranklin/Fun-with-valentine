@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -111,8 +112,8 @@ footer a{
 </footer>
 
 <script>
-/* 🔐 BASE URL — MUST MATCH YOUR REPO */
-const BASE_URL = "https://yuvansfranklin.github.io/yuvansfranklin-Valentine-s-day-fun/";
+/* 🔐 BASE URL (must match repo) */
+const BASE_URL = "https://yuvansfranklin.github.io/Fun-with-valentine/";
 
 /* 💬 EMOJI MESSAGES */
 const messages = {
@@ -187,7 +188,7 @@ function shareWA(){
   window.open("https://wa.me/?text=" + encodeURIComponent(text));
 }
 
-/* Receiver detect */
+/* Receiver detection */
 const params = new URLSearchParams(window.location.search);
 if(params.has("cat") && params.has("from") && params.has("to")){
   hideAll();
@@ -200,7 +201,7 @@ if(params.has("cat") && params.has("from") && params.has("to")){
   };
 }
 
-/* Open card */
+/* Open Valentine */
 function openCard(){
   const list = messages[rcv.cat];
   const msg = list[Math.floor(Math.random() * list.length)];
@@ -211,9 +212,10 @@ function openCard(){
   names.innerText = "From: " + rcv.from + " → To: " + rcv.to;
 }
 
-/* Reset to home */
+/* ✅ HOME FIX (bulletproof) */
 function goHome(){
-  window.location.href = BASE_URL;
+  const cleanURL = BASE_URL.split("?")[0];
+  window.location.replace(cleanURL);
 }
 </script>
 
